@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Reservation>
+
+@{
+    ViewData["Title"] = "My Reservations";
+}
+
+<h2>My Reservations</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Flight</th>
+            <th>Route</th>
+            <th>Seat</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Flight.FlightNumber</td>
+                <td>@r.Flight.OriginAirport.Code → @r.Flight.DestinationAirport.Code</td>
+                <td>@r.Seat.SeatNumber</td>
+                <td>@r.ReservationDate</td>
+                <td>@r.Status</td>
+                <td>
+                    @if (r.Status == "Confirmed")
+                    {
+                        <form asp-action="Cancel" method="post">
+                            <input type="hidden" name="id" value="@r.ReservationId" />
+                            <button type="submit" class="btn btn-danger">Cancel</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,18 @@
+﻿@model Flight
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete Flight";
+}
+
+<h2>Delete Flight</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete flight <strong>@Model.FlightNumber</strong>?
+</div>
+
+<form asp-action="DeleteFlight" method="post">
+    <input type="hidden" asp-for="FlightId" />
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Flights" class="btn btn-secondary">Cancel</a>
+</form>
+

@@ -1,0 +1,20 @@
+﻿@model Flight
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<h2>Flight @Model.FlightNumber</h2>
+
+<p>
+    From: @Model.OriginAirport.Code (@Model.OriginAirport.City)<br />
+    To: @Model.DestinationAirport.Code (@Model.DestinationAirport.City)<br />
+    Departure: @Model.DepartureTime<br />
+    Arrival: @Model.ArrivalTime<br />
+    Aircraft: @Model.Aircraft.Model<br />
+    Base price: @Model.BasePrice
+</p>
+
+<a asp-controller="Reservations" asp-action="SelectSeat" asp-route-flightId="@Model.FlightId">
+    Reserve a seat
+</a>

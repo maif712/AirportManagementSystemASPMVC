@@ -1,0 +1,237 @@
+﻿@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Home - Airport Management System";
+}
+
+<!-- Hero Section -->
+<div class="hero-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 0; text-align: center; margin-bottom: 60px;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Book Your Flight Today</h1>
+        <p class="lead mb-4">Find and book the best flights at unbeatable prices</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Search Form Section -->
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-lg" style="margin-top: -60px; position: relative; z-index: 10;">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">Search Flights</h4>
+                    <form method="get" asp-controller="Flights" asp-action="Search" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="origin" class="form-label">From</label>
+                            <select name="origin" id="origin" class="form-select" required>
+                                <option value="">Select Origin</option>
+                                @foreach (var airport in Model.Airports)
+                                {
+                                    <option value="@airport.Code">@airport.Code - @airport.City</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="destination" class="form-label">To</label>
+                            <select name="destination" id="destination" class="form-select" required>
+                                <option value="">Select Destination</option>
+                                @foreach (var airport in Model.Airports)
+                                {
+                                    <option value="@airport.Code">@airport.Code - @airport.City</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="date" class="form-label">Depart</label>
+                            <input type="date" name="date" id="date" class="form-control" />
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="bi bi-search"></i> Search Flights
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="row mb-5 text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-primary" style="font-size: 2.5rem;">@Model.TotalFlights</h2>
+                    <p class="text-muted">Active Flights</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-success" style="font-size: 2.5rem;">@Model.TotalAirports</h2>
+                    <p class="text-muted">Airports</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-info" style="font-size: 2.5rem;">@Model.RegisteredUsers</h2>
+                    <p class="text-muted">Users</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mb-5">
+        <div class="col-lg-12 mb-4">
+            <h2 class="text-center fw-bold mb-4">How It Works</h2>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3" style="font-size: 3rem; color: #667eea;">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h5>Search Flights</h5>
+                <p class="text-muted">Enter your travel dates and preferred airports</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3" style="font-size: 3rem; color: #667eea;">
+                    <i class="bi bi-ticket"></i>
+                </div>
+                <h5>Select Flight</h5>
+                <p class="text-muted">Choose from available flights that match your needs</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3" style="font-size: 3rem; color: #667eea;">
+                    <i class="bi bi-chair"></i>
+                </div>
+                <h5>Pick Your Seat</h5>
+                <p class="text-muted">Select your preferred seat from available options</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+                <div class="mb-3" style="font-size: 3rem; color: #667eea;">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <h5>Confirm Booking</h5>
+                <p class="text-muted">Complete your reservation and receive confirmation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Flights Section -->
+    @if (Model.FeaturedFlights.Any())
+    {
+        <div class="row mb-5">
+            <div class="col-lg-12 mb-4">
+                <h2 class="fw-bold">Featured Flights</h2>
+            </div>
+
+            @foreach (var flight in Model.FeaturedFlights)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm hover-shadow" style="transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 10px rgba(0,0,0,0.1)'">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-primary">@flight.FlightNumber</span>
+                            </div>
+                            <h5 class="card-title">
+                                @flight.OriginAirport.Code <i class="bi bi-arrow-right"></i> @flight.DestinationAirport.Code
+                            </h5>
+                            <p class="text-muted small mb-2">
+                                <strong>@flight.OriginAirport.City</strong> → <strong>@flight.DestinationAirport.City</strong>
+                            </p>
+                            <div class="mb-3">
+                                <p class="mb-1"><i class="bi bi-clock"></i> @flight.DepartureTime.ToString("g")</p>
+                                <p class="mb-1"><i class="bi bi-airplane"></i> @flight.Aircraft.Model</p>
+                            </div>
+                            <a asp-controller="Flights" asp-action="Details" asp-route-id="@flight.FlightId" class="btn btn-outline-primary btn-sm w-100">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- CTA Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="alert alert-info text-center" role="alert">
+                <h4 class="alert-heading">Ready to book your flight?</h4>
+                <p>Use the search form above to find the perfect flight for your journey. Sign in to your account to manage your reservations.</p>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <p>
+                        <a asp-controller="Reservations" asp-action="MyReservations" class="btn btn-primary">
+                            My Reservations
+                        </a>
+                    </p>
+                }
+                else
+                {
+                    <p>
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">
+                            Sign In
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary">
+                            Create Account
+                        </a>
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-shadow:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,40 Q300,0 600,40 T1200,40 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"></path></svg>');
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+</style>

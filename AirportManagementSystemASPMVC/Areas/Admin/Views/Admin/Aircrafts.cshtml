@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Aircraft>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Aircraft";
+}
+
+<h2>Aircraft</h2>
+
+<a asp-action="CreateAircraft" class="btn btn-primary mb-3">Add Aircraft</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Model</th>
+            <th>Capacity</th>
+            <th>Registration</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Model</td>
+                <td>@a.SeatCapacity</td>
+                <td>@a.RegistrationNumber</td>
+                <td>
+                    <a asp-action="EditAircraft" asp-route-id="@a.AircraftId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="DeleteAircraft" asp-route-id="@a.AircraftId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

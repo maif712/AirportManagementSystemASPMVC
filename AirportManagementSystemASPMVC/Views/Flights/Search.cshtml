@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Flight>
+
+@{
+    ViewData["Title"] = "Search Flights";
+}
+
+<h2>Search Flights</h2>
+
+<form method="get">
+    <label>Origin:</label>
+    <input type="text" name="origin" />
+    <label>Destination:</label>
+    <input type="text" name="destination" />
+    <label>Date:</label>
+    <input type="date" name="date" />
+    <button type="submit">Search</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Flight</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.FlightNumber</td>
+                <td>@f.OriginAirport.Code (@f.OriginAirport.City)</td>
+                <td>@f.DestinationAirport.Code (@f.DestinationAirport.City)</td>
+                <td>@f.DepartureTime</td>
+                <td>@f.ArrivalTime</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@f.FlightId">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

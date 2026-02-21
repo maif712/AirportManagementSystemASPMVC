@@ -1,0 +1,136 @@
+﻿@model IEnumerable<Reservation>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+
+<div class="container-fluid">
+
+    <!-- CARDS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Flights</h5>
+                    <h2>@ViewBag.Flights</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Airports</h5>
+                    <h2>@ViewBag.Airports</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Reservations</h5>
+                    <h2>@ViewBag.Reservations</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <strong>Reservations by Flight</strong>
+                </div>
+                <div class="card-body">
+                    <canvas id="reservationsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <strong>System Overview</strong>
+                </div>
+                <div class="card-body">
+                    <canvas id="overviewChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT RESERVATIONS -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <strong>Recent Reservations</strong>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Flight</th>
+                        <th>Route</th>
+                        <th>Seat</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.Flight.FlightNumber</td>
+                            <td>@r.Flight.OriginAirport.Code → @r.Flight.DestinationAirport.Code</td>
+                            <td>@r.Seat.SeatNumber</td>
+                            <td>@r.ReservationDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@r.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Reservations by Flight Chart
+    const reservationsChart = new Chart(
+        document.getElementById('reservationsChart'),
+        {
+            type: 'bar',
+            data: {
+                labels: ['Flights', 'Airports', 'Reservations'],
+                datasets: [{
+                    label: 'Counts',
+                    data: [@ViewBag.Flights, @ViewBag.Airports, @ViewBag.Reservations],
+                    backgroundColor: ['#007bff', '#28a745', '#dc3545']
+                }]
+            }
+        }
+    );
+
+    // Overview Pie Chart
+    const overviewChart = new Chart(
+        document.getElementById('overviewChart'),
+        {
+            type: 'pie',
+            data: {
+                labels: ['Flights', 'Airports', 'Reservations'],
+                datasets: [{
+                    data: [@ViewBag.Flights, @ViewBag.Airports, @ViewBag.Reservations],
+                    backgroundColor: ['#007bff', '#28a745', '#dc3545']
+                }]
+            }
+        }
+    );
+</script>
+
+
+

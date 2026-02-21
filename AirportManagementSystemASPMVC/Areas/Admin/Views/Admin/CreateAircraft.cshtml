@@ -1,0 +1,29 @@
+﻿@model CreateAircraftDto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create Aircraft";
+}
+
+<h2>Create Aircraft</h2>
+
+<form asp-action="CreateAircraft" method="post">
+    <div class="mb-3">
+        <label>Model</label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Seat Capacity</label>
+        <input asp-for="SeatCapacity" class="form-control" />
+        <span asp-validation-for="SeatCapacity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Registration Number</label>
+        <input asp-for="RegistrationNumber" class="form-control" />
+        <span asp-validation-for="RegistrationNumber" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+</form>

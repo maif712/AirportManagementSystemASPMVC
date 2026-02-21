@@ -1,0 +1,52 @@
+﻿@model UpdateFlightDto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Flight";
+}
+
+<h2>Edit Flight</h2>
+
+<form asp-action="EditFlight" method="post">
+    <input type="hidden" asp-for="FlightId" />
+
+    <div class="mb-3">
+        <label>Flight Number</label>
+        <input asp-for="FlightNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Origin Airport</label>
+        <select asp-for="OriginAirportId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Airports, "AirportId", "Code"))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Destination Airport</label>
+        <select asp-for="DestinationAirportId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Airports, "AirportId", "Code"))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Aircraft</label>
+        <select asp-for="AircraftId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Aircrafts, "AircraftId", "Model"))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Departure Time</label>
+        <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Arrival Time</label>
+        <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Base Price</label>
+        <input asp-for="BasePrice" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+</form>
+

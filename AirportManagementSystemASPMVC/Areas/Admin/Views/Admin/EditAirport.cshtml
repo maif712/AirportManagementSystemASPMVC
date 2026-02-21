@@ -1,0 +1,37 @@
+﻿@model UpdateAirportDto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Airport";
+}
+
+<h2>Edit Airport</h2>
+
+<form asp-action="EditAirport" method="post">
+    <input type="hidden" asp-for="AirportId" />
+
+    <div class="mb-3">
+        <label>Code</label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>City</label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Country</label>
+        <input asp-for="Country" class="form-control" />
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+</form>

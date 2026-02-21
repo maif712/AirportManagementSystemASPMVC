@@ -1,0 +1,545 @@
+﻿@model Flight
+
+@{
+    ViewData["Title"] = "Select Seat";
+    var availableSeats = Model.Seats.Where(s => !s.IsReserved).OrderBy(s => int.Parse(s.SeatNumber)).ToList();
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .seat-page-container {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 40px 20px;
+    }
+
+    .seat-page-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .flight-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        text-align: center;
+    }
+
+    .flight-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 0 0 20px 0;
+        letter-spacing: -0.5px;
+    }
+
+    .flight-route-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 25px;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .airport-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .flight-info-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .info-block {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 15px;
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+    }
+
+    .info-block-label {
+        font-size: 12px;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    .info-block-value {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .seat-map-section {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .seat-map-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .airplane-cabin {
+        background: #f9fafb;
+        padding: 30px;
+        border-radius: 12px;
+        border: 2px solid #e5e7eb;
+    }
+
+    .seats-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .seat-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .seat-item {
+        position: relative;
+        width: 45px;
+        height: 45px;
+    }
+
+    .seat-item form {
+        width: 100%;
+        height: 100%;
+    }
+
+    .seat-btn {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: white;
+        color: #667eea;
+        border: 2px solid #e5e7eb;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .seat-btn:hover:not(:disabled) {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.25);
+    }
+
+    .seat-btn:disabled {
+        background: #f3f4f6;
+        color: #d1d5db;
+        border-color: #e5e7eb;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .legend-section {
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 2px solid #e5e7eb;
+        text-align: center;
+    }
+
+    .legend-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #666;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .legend-items {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .legend-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+    }
+
+    .legend-dot.available {
+        background: #667eea;
+        border: 2px solid #667eea;
+    }
+
+    .legend-dot.reserved {
+        background: #f3f4f6;
+        border: 2px solid #e5e7eb;
+    }
+
+    .legend-text {
+        font-size: 13px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .sidebar {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .booking-info {
+        margin-bottom: 25px;
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .seat-selected {
+        background: #f0f4ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+    }
+
+    .seat-selected-label {
+        font-size: 11px;
+        color: #667eea;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .seat-selected-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .available-count {
+        background: #f0fdf4;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .available-count-label {
+        font-size: 11px;
+        color: #16a34a;
+        font-weight: 600;
+    }
+
+    .available-count-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #16a34a;
+    }
+
+    .cta-note {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        color: #92400e;
+        line-height: 1.5;
+    }
+
+    @@media (max-width: 1024px) {
+        .main-content {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+            position: static;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .seat-page-container {
+            padding: 20px 10px;
+        }
+
+        .flight-header {
+            padding: 25px;
+        }
+
+        .flight-header h1 {
+            font-size: 24px;
+        }
+
+        .flight-route-display {
+            font-size: 16px;
+            gap: 10px;
+        }
+
+        .airport-badge {
+            font-size: 16px;
+            padding: 6px 12px;
+        }
+
+        .flight-info-row {
+            grid-template-columns: 1fr;
+        }
+
+        .seat-map-section {
+            padding: 20px;
+        }
+
+        .airplane-cabin {
+            padding: 15px;
+        }
+
+        .seat-item {
+            width: 40px;
+            height: 40px;
+        }
+
+        .seat-btn {
+            font-size: 11px;
+        }
+
+        .seat-row {
+            gap: 8px;
+        }
+    }
+</style>
+
+<div class="seat-page-container">
+    <div class="seat-page-wrapper">
+        <!-- Flight Header -->
+        <div class="flight-header">
+            <h1>Select Your Seat</h1>
+            <div class="flight-route-display">
+                <div class="airport-badge">@Model.OriginAirport.Code</div>
+                <span style="opacity: 0.7;">→</span>
+                <div class="airport-badge">@Model.DestinationAirport.Code</div>
+            </div>
+            <div class="flight-info-row">
+                <div class="info-block">
+                    <div class="info-block-label">Flight Number</div>
+                    <div class="info-block-value">@Model.FlightNumber</div>
+                </div>
+                <div class="info-block">
+                    <div class="info-block-label">Departure Time</div>
+                    <div class="info-block-value">@Model.DepartureTime.ToString("MMM dd, HH:mm")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Seat Map -->
+            <div class="seat-map-section">
+                <div class="seat-map-title">✈ Seat Map</div>
+                <div class="airplane-cabin">
+                    @* <div class="seats-container">
+                        @{
+                            var seatsByRow = Model.Seats
+                                .OrderBy(s => int.Parse(System.Text.RegularExpressions.Regex.Replace(s.SeatNumber, "[0-9]", "")))
+                                .ThenBy(s => int.Parse(System.Text.RegularExpressions.Regex.Replace(s.SeatNumber, "[^0-9]", "")))
+                                .GroupBy(s => System.Text.RegularExpressions.Regex.Replace(s.SeatNumber, "[0-9]", ""))
+                                .ToList();
+                        }
+
+                        @foreach (var row in seatsByRow)
+                        {
+                            <div class="seat-row">
+                                @foreach (var seat in row)
+                                {
+                                    <div class="seat-item">
+                                        @if (seat.IsReserved)
+                                        {
+                                            <button class="seat-btn" disabled title="Seat @seat.SeatNumber - Reserved">
+                                                @seat.SeatNumber
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="Book" method="post" style="width: 100%; height: 100%;">
+                                                <input type="hidden" name="flightId" value="@Model.FlightId" />
+                                                <input type="hidden" name="seatId" value="@seat.SeatId" />
+                                                <button type="submit" class="seat-btn" title="Book Seat @seat.SeatNumber">
+                                                    @seat.SeatNumber
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div> *@
+
+                    <div class="seats-container">
+                        @{
+                            // Pre-process the seats to extract row and number safely
+                            var processedSeats = Model.Seats.Select(s => new
+                            {
+                                Seat = s,
+                                Row = System.Text.RegularExpressions.Regex.Replace(s.SeatNumber, "[0-9]", ""),
+                                NumberPart = System.Text.RegularExpressions.Regex.Replace(s.SeatNumber, "[^0-9]", "")
+                            }).ToList();
+
+                            // Parse numbers safely
+                            var seatsByRow = processedSeats
+                            .OrderBy(s => s.Row)
+                            .ThenBy(s =>
+                            {
+                                if (int.TryParse(s.NumberPart, out int num))
+                                    return num;
+                                return int.MaxValue; // Put invalid numbers at the end
+                            })
+                            .GroupBy(s => s.Row)
+                            .ToList();
+                        }
+
+                        @foreach (var row in seatsByRow)
+                        {
+                            <div class="seat-row">
+                                <div class="row-label">Row @row.Key</div>
+                                @foreach (var item in row)
+                                {
+                                    var seat = item.Seat;
+                                    <div class="seat-item">
+                                        @if (seat.IsReserved)
+                                        {
+                                            <button class="seat-btn" disabled title="Seat @seat.SeatNumber - Reserved">
+                                                @seat.SeatNumber
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="Book" method="post" style="width: 100%; height: 100%;">
+                                                <input type="hidden" name="flightId" value="@Model.FlightId" />
+                                                <input type="hidden" name="seatId" value="@seat.SeatId" />
+                                                <button type="submit" class="seat-btn" title="Book Seat @seat.SeatNumber">
+                                                    @seat.SeatNumber
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend-section">
+                        <div class="legend-title">Legend</div>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <div class="legend-dot available"></div>
+                                <span class="legend-text">Available</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot reserved"></div>
+                                <span class="legend-text">Reserved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-title">Booking Summary</div>
+
+                <div class="available-count">
+                    <div class="available-count-label">Available Seats</div>
+                    <div class="available-count-value">@availableSeats.Count</div>
+                </div>
+
+                <div class="booking-info">
+                    <div class="info-label">From</div>
+                    <div class="info-value">@Model.OriginAirport.Code</div>
+                </div>
+
+                <div class="booking-info">
+                    <div class="info-label">To</div>
+                    <div class="info-value">@Model.DestinationAirport.Code</div>
+                </div>
+
+                <div class="booking-info">
+                    <div class="info-label">Flight</div>
+                    <div class="info-value">@Model.FlightNumber</div>
+                </div>
+
+                <div class="booking-info">
+                    <div class="info-label">Departure</div>
+                    <div class="info-value">@Model.DepartureTime.ToString("MMM dd")</div>
+                </div>
+
+                <div class="cta-note">
+                    💡 <strong>Click on a blue seat</strong> to select and book your reservation.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
